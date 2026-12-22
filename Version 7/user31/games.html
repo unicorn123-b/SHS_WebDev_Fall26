@@ -72,12 +72,148 @@
         <!-- Edit this line for the title of your page -->
 
         <!--↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Put your content below this line ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓-->
-        <p>
-            Come and checkout these awesome JavaScript Games!!!!
-        </p>
+        
         <!--↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Make sure all your content is above this line ↑↑↑↑↑↑↑↑↑↑↑↑-->
-    </main>
+    <hr>
 
+<h2>Number Guessing Game</h2>
+
+<p>Guess a number between 1 and 10!</p>
+
+<input type="number" id="guess" min="1" max="10">
+
+<button onclick="checkGuess()">Guess</button>
+
+<p id="result"></p>
+
+<script>
+var secretNumber = Math.floor(Math.random() * 10) + 1;
+
+function checkGuess() {
+    var guess = Number(document.getElementById("guess").value);
+
+    if (guess === secretNumber) {
+        document.getElementById("result").innerHTML = "Correct! You won!";
+    } else if (guess < secretNumber && guess >= 1) {
+        document.getElementById("result").innerHTML = "Too low! Try again.";
+    } else if (guess > secretNumber && guess <= 10) {
+        document.getElementById("result").innerHTML = "Too high! Try again.";
+    } else {
+        document.getElementById("result").innerHTML = "Enter a number from 1 to 10!";
+    }
+}
+</script>
+<hr>
+
+<h2>Click Counter Game</h2>
+
+<p>Click the button as many times as you can!</p>
+
+<p>Score: <span id="score">0</span></p>
+
+<button onclick="increaseScore()">Click Me!</button>
+
+<button onclick="resetScore()">Reset</button>
+
+<script>
+var score = 0;
+
+function increaseScore() {
+    score++;
+    document.getElementById("score").innerHTML = score;
+}
+
+function resetScore() {
+    score = 0;
+    document.getElementById("score").innerHTML = score;
+}
+</script>
+    </main>
+<script>
+var startTime = new Date();
+var endTime = new Date();
+var startPressed = false;
+var bgChangeStarted = false;
+var timerID;
+
+function startTest() {
+    document.body.style.background =
+    document.response.bgColorChange.value;
+
+    bgChangeStarted = true;
+    startTime = new Date();
+}
+
+function stopTest() {
+    if (bgChangeStarted) {
+        endTime = new Date();
+
+        var responseTime =
+        (endTime.getTime() - startTime.getTime()) / 1000;
+
+        document.body.style.background = "white";
+
+        var message = "";
+
+if (responseTime < 0.30) {
+    message = "Amazing reaction!";
+} else if (responseTime < 0.60) {
+    message = "Good job!";
+} else {
+    message = "Keep practicing!";
+}
+
+alert("Your reaction time: " + responseTime.toFixed(2) +
+" seconds!\n" + message);
+
+        startPressed = false;
+        bgChangeStarted = false;
+   } else if (startPressed) {
+    clearTimeout(timerID);
+    startPressed = false;
+    alert("Too early! Try again.");
+} else {
+    alert("Click Start first!");
+}
+}
+
+function startit() {
+    if (startPressed) {
+        alert("Already started!");
+        return;
+    }
+
+    startPressed = true;
+
+    timerID = setTimeout(startTest,
+3000 + 5000 * Math.random());
+}
+</script>
+
+<p>Test your Response Time!</p>
+
+<p>
+Click Start and wait for the background color to change.
+As soon as it changes, click Stop!
+</p>
+
+<form name="response">
+    Change background color to:
+
+    <select name="bgColorChange">
+        <option>deeppink</option>
+        <option>aliceblue</option>
+        <option>crimson</option>
+        <option>darkkhaki</option>
+        <option>cadetblue</option>
+        <option>darkorchid</option>
+        <option>coral</option>
+    </select>
+
+    <input type="button" value="Start" onclick="startit()">
+
+    <input type="button" value="Stop" onclick="stopTest()">
+</form>
     <!---------------------------------- Begin the footer ------------------------------------->
     <footer class="small text-center" id="footer">
         <p>
